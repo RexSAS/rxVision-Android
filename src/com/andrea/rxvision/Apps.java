@@ -172,7 +172,10 @@ final class Apps {
 
     /** How an app opens: fading and zooming in over the launcher (flooded with the drop's ink, from Home). */
     static android.os.Bundle opening(Context ctx) {
-        return ActivityOptions.makeCustomAnimation(ctx, R.anim.app_enter, R.anim.home_hold).toBundle();
+        ActivityOptions o = ActivityOptions.makeCustomAnimation(ctx, R.anim.app_enter, R.anim.home_hold);
+        // Without asking, Android shows apps' splash screens as a plain colour, with no icon.
+        o.setSplashScreenStyle(android.window.SplashScreen.SPLASH_SCREEN_STYLE_ICON);
+        return o.toBundle();
     }
 
     // ── favourites: the apps in the drops, kept as flattened component names ──
